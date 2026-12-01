@@ -142,23 +142,33 @@ class DataProcessor:
         area_share_dev = area_share_2_orders - SHARE
 
         # Графики
-        res_area.plot(kind='barh', figsize=(10, 5))
+
+        # Доля повторных покупателей по регионам
+        plt.figure(figsize=(10, 5))
+        res_area.plot(kind='barh')
         plt.xlabel('Доля пользователей, совершивших повторный заказ')
         plt.ylabel('Регион')
         plt.title('Доля для топ-10 регионов')
         plt.savefig('Повтор_регион', dpi=300)
+        plt.close()
 
-        amusement_share_2_orders.plot(kind='barh', figsize=(10, 5))
+        # Распределение по типу мероприятия
+        plt.figure(figsize=(10, 5))
+        amusement_share_2_orders.plot(kind='barh')
         plt.xlabel('Доля пользователей, совершивших повторный заказ')
         plt.ylabel('Тип мероприятия')
         plt.title('Распределение по типу мероприятия')
         plt.savefig('Повтор_мероприятие', dpi=300)
+        plt.close()
 
-        device_type_share_2_orders.plot(kind='barh', figsize=(10, 5))
+        # Распределение по типу устройства
+        plt.figure(figsize=(10, 5))
+        device_type_share_2_orders.plot(kind='barh')
         plt.xlabel('Доля пользователей, совершивших повторный заказ')
         plt.ylabel('Тип устройства')
         plt.title('Распределение по типу устройства')
         plt.savefig('Повтор_устройство', dpi=300)
+        plt.close()
 
         size_amount_comparison = const.reset_index().merge(
             area_share_2_orders.loc[const.index].reset_index(),
@@ -201,12 +211,14 @@ class DataProcessor:
         plt.ylabel('Доля')
         plt.legend()
         plt.savefig('Выручка с заказа', dpi=300)
+        plt.close()
 
         df_retention['weekday'] = df_retention['first_order'].dt.dayofweek
         df_retention = df_retention.reset_index()
         df_4_week = df_retention.groupby('weekday')['user_id'].count()
         df_4_week = df_4_week.reset_index()
 
+        plt.figure(figsize=(10, 5))
         plt.bar(df_4_week['weekday'], df_4_week['user_id'])
         plt.title(
             'Распределение пользователей по дню недели совершения первой покупки'
@@ -215,6 +227,8 @@ class DataProcessor:
             'День недели первой покупки (от понедельника до воскресенья)'
         )
         plt.ylabel('Количество пользователей')
+        plt.savefig('Распределение пользователей по дням недели', dpi=300)
+        plt.close()
 
         # Теперь расчитаем долю пользователей, совершивших повторные заказы
         df_4_week_1 = (
@@ -230,6 +244,7 @@ class DataProcessor:
             df_4_week_1['user_id_is_two']/df_4_week_1['user_id_total']
         )
 
+        plt.figure(figsize=(10, 5))
         plt.bar(df_4_week['weekday'], df_4_week_1['share'])
         plt.title(
             'Доля повторных покупателей в зависимости от дня недели совершения первой покупки'
@@ -239,6 +254,7 @@ class DataProcessor:
         )
         plt.ylabel('Доля повторных покупателей')
         plt.savefig('Зависимость от дня недели', dpi=300)
+        plt.close()
 
         # Добавим возврат полученных параметров
         return {
